@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hadjer Invitations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#">🌷 Hadjer <span>Invitations</span> 🌷</a><nav><button class="navbtn" onclick="showView('home')">الرئيسية</button><button class="navbtn" onclick="showView('account')">حسابي / Espace client</button><button class="navbtn" onclick="showView('admin')">الإدارة</button><button class="navbtn" onclick="toggleLang()">FR / AR</button></nav></header>
+<main>
+<section id="home" class="view active">
+<div class="hero"><div class="hero-flower">✿</div><p class="eyebrow">DES INVITATIONS DIGITALES ÉLÉGANTES</p><h1>لحظاتكم الجميلة،<br><em>دعوات تبقى في الذاكرة</em></h1><p>اختاري المناسبة والقالب، واصنعي دعوة إلكترونية خاصة بك بكل حبّ.</p><button class="goldbtn" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">اكتشفي القوالب <span>✦</span></button></div>
+<h2 class="section-title" id="categories">اختاري مناسبتك <small>Choisissez votre occasion</small></h2><div id="categoryGrid" class="category-grid"></div>
+<div class="how"><h2>كيفاش تخدمي دعوتك؟</h2><div class="steps"><div>① <b>اختاري المناسبة</b><small>حددي نوع الحفل</small></div><div>② <b>اختاري التصميم</b><small>قالب يليق بذوقك</small></div><div>③ <b>عمّري المعلومات</b><small>أسماء، تاريخ وصور</small></div><div>④ <b>شاركي الرابط</b><small>ابعثيه لضيوفك</small></div></div></div>
+</section>
+<section id="templates" class="view"><button class="back" onclick="showView('home')">← رجوع</button><h2 id="templateHeading" class="section-title"></h2><div id="templateGrid" class="template-grid"></div></section>
+<section id="builder" class="view"><button class="back" onclick="showView('templates')">← رجوع للقوالب</button><h2 class="section-title">صمّمي دعوتك <small>Personnalisez votre invitation</small></h2>
+<form id="inviteForm" class="form-card">
+<div class="form-grid">
+<label>اسم صاحبة الدعوة / Nom<input name="customer" required placeholder="مثلاً: هاجر"></label>
+<label>البريد الإلكتروني / Email<input name="email" type="email" required></label>
+<label>الأسماء الرئيسية / Noms<input name="names" required placeholder="مثلاً: هاجر و أمين"></label>
+<label>نوع المناسبة<input name="occasion" id="occasionField" readonly></label>
+<label>التاريخ / Date<input name="date" type="date" required></label><label>الساعة / Heure<input name="time" type="time" required></label>
+<label>اسم القاعة / Salle<input name="venue" placeholder="قاعة ..."></label><label>العنوان / Adresse<input name="address" placeholder="المدينة والعنوان"></label>
+<label class="wide">رابط Google Maps<input name="map" type="url" placeholder="https://maps.google.com/..."></label>
+<label class="wide">عبارة الدعوة / Texte<textarea name="message" rows="3" placeholder="بكل فرح وسرور ندعوكم لمشاركتنا..."></textarea></label>
+<label class="wide">عبارة تهنئة / Citation<textarea name="quote" rows="2" placeholder="بارك الله لهما وبارك عليهما..."></textarea></label>
+<label class="wide">صور المعرض / Photos (اختاري عدة صور)<input id="photos" type="file" accept="image/*" multiple></label>
+<label class="wide">رابط الموسيقى الهادئة (MP3)<input name="music" type="url" placeholder="رابط مباشر لملف MP3 (اختياري)"></label>
+<label class="wide">معلومات إضافية / Informations<textarea name="extra" rows="2"></textarea></label>
+</div><p class="hint">💡 الموسيقى تبدأ بعد ضغط الضيفة على ختم الظرف. اختاري موسيقى تملكين حق استعمالها.</p>
+<button class="goldbtn full" type="submit">إنشاء الدعوة ✨</button><p id="builderStatus" class="status"></p>
+</form></section>
+<section id="account" class="view"><h2 class="section-title">فضاء الزبونة <small>Espace client</small></h2><div class="form-card auth-card"><p>سجّلي الدخول أو أنشئي حساباً لحفظ دعواتك ومتابعة تأكيدات الحضور.</p><label>البريد الإلكتروني<input id="authEmail" type="email"></label><label>كلمة المرور<input id="authPassword" type="password" minlength="6"></label><div class="row"><button class="goldbtn" onclick="signIn()">دخول</button><button class="outlinebtn" onclick="signUp()">إنشاء حساب</button><button class="outlinebtn" onclick="signOut()">خروج</button></div><p id="authStatus" class="status"></p></div><div id="clientDashboard"></div></section>
+<section id="admin" class="view"><h2 class="section-title">لوحة صاحبة الموقع <small>Administration</small></h2><div class="form-card auth-card"><p>الدخول بحساب الإدارة المصرّح به فقط.</p><label>البريد الإلكتروني<input id="adminEmail" type="email"></label><label>كلمة المرور<input id="adminPassword" type="password"></label><button class="goldbtn" onclick="adminLogin()">دخول الإدارة</button><p id="adminStatus" class="status"></p></div><div id="adminDashboard"></div></section>
+<section id="invitation" class="view"><div id="invitationContent"></div></section>
+</main><footer>صُنع بكل حبّ ✿ <b>Hadjer Invitations</b> · دعوات رقمية بلمسة أنيقة</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="app.js"></script>
+</body></html>

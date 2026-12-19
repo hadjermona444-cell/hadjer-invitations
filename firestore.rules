@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signedIn(){ return request.auth != null; }
+  function isAdmin(){ return signedIn() && request.auth.uid == "PASTE_YOUR_ADMIN_UID"; }
+  match /invitations/{inviteId} {
+   allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
+   allow read: if true; // رابط الدعوة فريد؛ من يملك الرابط يستطيع مشاهدة تفاصيل الدعوة.
+   allow update, delete: if (signedIn() && resource.data.ownerUid == request.auth.uid) || isAdmin();
+   match /rsvps/{rsvpId} {
+    allow create: if request.resource.data.keys().hasAll(['name','attending','guests','note'])
+      && request.resource.data.name is string
+      && request.resource.data.name.size() > 0
+      && request.resource.data.attending in ['yes','no']
+      && request.resource.data.guests is int
+      && request.resource.data.guests >= 0 && request.resource.data.guests <= 20;
+    allow read: if get(/databases/$(database)/documents/invitations/$(inviteId)).data.ownerUid == request.auth.uid || isAdmin();
+    allow update, delete: if isAdmin();
+   }
+  }
+ }
+}
